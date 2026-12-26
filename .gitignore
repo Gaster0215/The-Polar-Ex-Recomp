@@ -1,0 +1,11 @@
+# Never commit game data or anything built from it.
+*.gba
+*.sav
+*.state*
+*.bin
+*.exe
+*.dll
+*.zip
+/work/
+/dist/
+/build/

@@ -1,0 +1,10 @@
+[program]
+name="Cult BIOS"
+id="gba_bios"
+load_address=0
+size=0x4000
+entry_pc=0
+static_resume_all=true
+
+[identity]
+sha1="756f7e25a6204d224b3cd5212f4db60c85d05889"

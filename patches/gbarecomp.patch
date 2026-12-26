@@ -1,0 +1,35 @@
+diff --git a/src/runtime/runtime.cpp b/src/runtime/runtime.cpp
+index 0976bfb..440970c 100644
+--- a/src/runtime/runtime.cpp
++++ b/src/runtime/runtime.cpp
+@@ -2778,6 +2778,12 @@ int run_game(int argc, char** argv, const RunOptions& opts) {
+         info.extra_bottom = ppu.view_extra_bottom();
+         info.io = bus.io().raw();
+         info.io_size = gba::GbaIo::kIoSize;
++        info.ewram = bus.ewram_ptr();
++        info.iwram = bus.iwram_ptr();
++        info.vram = bus.vram_ptr();
++        info.oam = bus.oam_ptr();
++        info.rom = bus.rom_ptr();
++        info.rom_size = bus.rom_size();
+         opts.extended_view_frame(&info);
+     };
+     // Validation-only constant writes (GameShark-style), applied at every
+diff --git a/src/runtime/runtime.h b/src/runtime/runtime.h
+index f07bea0..c4b4ee0 100644
+--- a/src/runtime/runtime.h
++++ b/src/runtime/runtime.h
+@@ -51,6 +51,13 @@ struct ExtendedViewFrameInfo {
+     std::size_t io_size = 0;
+     // Changes on restoration, not on multiplayer instance switches.
+     std::uint64_t state_epoch = 0;
++    // Read-only guest memory, for title-side margin decoding.
++    const std::uint8_t* ewram = nullptr;
++    const std::uint8_t* iwram = nullptr;
++    const std::uint8_t* vram = nullptr;
++    const std::uint8_t* oam = nullptr;
++    const std::uint8_t* rom = nullptr;
++    std::size_t rom_size = 0;
+ };
+ 
+ // Per-game built-in defaults baked into a game runner at compile time.
